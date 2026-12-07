@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Same rationale as backup_rules.xml (used on API 31+ instead of it): the
+   Room database must not be silently restored by cloud backup or copied by
+   device-to-device transfer, since that could overwrite real study/debt
+   history with another device's stale state.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="database" path="studylock.db" />
+        <exclude domain="database" path="studylock.db-wal" />
+        <exclude domain="database" path="studylock.db-shm" />
+        <exclude domain="sharedpref" path="restricted_mode_consent.xml" />
+        <exclude domain="sharedpref" path="studylock_pinning.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="database" path="studylock.db" />
+        <exclude domain="database" path="studylock.db-wal" />
+        <exclude domain="database" path="studylock.db-shm" />
+        <exclude domain="sharedpref" path="restricted_mode_consent.xml" />
+        <exclude domain="sharedpref" path="studylock_pinning.xml" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">StudyLock</string>
+    <string name="restricted_mode_accessibility_label">StudyLock app return helper</string>
+    <string name="restricted_mode_accessibility_description">When you enable this service, StudyLock checks only the foreground app package while restricted and returns to StudyLock. It does not read screen text or interact with controls. Calls, emergency screens and essential system settings are exempt.</string>
+</resources>

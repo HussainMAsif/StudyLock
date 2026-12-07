@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   The Room database (studylock.db, plus its -wal/-shm journal files) is
+   excluded from Android's legacy auto-backup (pre-API 31) so a restored
+   backup can never silently overwrite a device's current session/debt
+   history with stale data. Full backup/export (Phase 6) will be a separate,
+   explicit, user-initiated action instead.
+-->
+<full-backup-content>
+    <exclude domain="database" path="studylock.db" />
+    <exclude domain="database" path="studylock.db-wal" />
+    <exclude domain="database" path="studylock.db-shm" />
+    <exclude domain="sharedpref" path="restricted_mode_consent.xml" />
+    <exclude domain="sharedpref" path="studylock_pinning.xml" />
+</full-backup-content>
